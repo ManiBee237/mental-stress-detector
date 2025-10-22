@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* ==== Theme tokens ==== */
+:root{
+  --brand:#06c1a5; --brand-2:#10b981;
+  --bg:#0a0f1a; --panel:#0f172a; --panel-2:#0b1324;
+  --ink:#e8eef7; --sub:#93a4b8; --muted:#0b1526; --ring:#34d399; --border:rgba(255,255,255,.07);
+  --card-shadow: 0 12px 40px rgba(0,0,0,.32), 0 2px 12px rgba(0,0,0,.35);
+}
+:root:not(.dark){ /* light */
+  --bg:#f7fafc; --panel:#ffffff; --panel-2:#f3f7fb;
+  --ink:#0f172a; --sub:#4b5563; --muted:#eef5fb; --border:rgba(15,23,42,.08);
+  --card-shadow: 0 10px 26px rgba(2,195,154,.08), 0 2px 8px rgba(15,23,42,.06);
+}
+
+html,body,#root{height:100%}
+body{background:var(--bg);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:#64748b22 transparent}
+*::-webkit-scrollbar{height:8px;width:8px}
+*::-webkit-scrollbar-thumb{background:#64748b33;border-radius:999px}
+
+/* ==== Primitives ==== */
+.app-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.app-shell--collapsed{grid-template-columns:72px 1fr}
+.sidebar{background:linear-gradient(180deg,#0b1220, #0a0f1a);}
+.sidebar .item{ @apply text-sm rounded-xl px-3 py-2 text-slate-300 hover:text-white hover:bg-white/5 transition; }
+.topbar{backdrop-filter: blur(10px); background: color-mix(in oklab, var(--panel) 80%, transparent); border-bottom:1px solid var(--border)}
+.card{background:var(--panel); border:1px solid var(--border); border-radius:16px; box-shadow:var(--card-shadow)}
+.card-muted{background:var(--panel-2)}
+.hr{height:1px;background:var(--border)}
+
+.btn{ @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition; }
+.btn-primary{ color:#fff; background:linear-gradient(90deg,var(--brand),var(--brand-2)); }
+.btn-ghost{ @apply hover:bg-white/10; }
+.btn-outline{ border:1px solid var(--border); }
+
+.input{ @apply w-full rounded-xl p-3 bg-transparent outline-none; border:1px solid var(--border); }
+.input:focus{ box-shadow:0 0 0 4px color-mix(in oklab,var(--ring) 40%, transparent); }
+.textarea{ @apply w-full rounded-xl p-3 bg-transparent outline-none; border:1px solid var(--border); }
+.badge{ @apply text-xs px-2 py-1 rounded-lg text-white }
+.skeleton{ background: linear-gradient(90deg, #ffffff09 25%, #ffffff15 37%, #ffffff09 63%); background-size: 400% 100%; animation: sk 1.2s ease-in-out infinite; border-radius: 12px }
+@keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.fade{animation:fade .3s ease both} @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.brand-grad{background:linear-gradient(90deg,var(--brand),var(--brand-2))}
